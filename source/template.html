@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One layer deeper</title>
+<style>
+:root{--bg:#030a05;--g:#3dff8a;--g2:#1fbf63;--g3:#0f7a3f;--g4:#0a3d22;--w:#d8ffe6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--g);font-family:'Courier New',Courier,monospace;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+main{width:100%;max-width:1200px}
+#stage svg{width:100%;height:auto;display:block;border:1px solid var(--g3)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+button{font:inherit;font-weight:bold;color:var(--g);background:var(--g4);border:1px solid var(--g2);padding:10px 14px;cursor:pointer;letter-spacing:.5px}
+button:hover,button:focus-visible{background:var(--g);color:var(--bg);outline:none}
+button:active{transform:translateY(1px)}
+.hint{color:var(--g2);font-size:13px;margin:4px 0}
+.hit:hover{filter:drop-shadow(0 0 5px #3dff8a)}
+</style></head><body><main>
+<div id="stage"><!--SCENE--></div>
+<div class="bar" role="group" aria-label="Interact with the scene">
+<button data-act="web">▶ web dev</button><button data-act="code">▶ code + ai</button><button data-act="vlsi">▶ vlsi</button>
+<button data-act="rover">▶ rovers</button><button data-act="drone">▶ drones</button><button data-act="robot">▶ robotics</button><button data-act="all">✦ surprise me</button>
+</div>
+<p class="hint">click a button — or click any building, rover, drone or the robot arm directly.</p>
+</main>
+<script>
+const svg=document.querySelector('#stage svg'),toastLayer=svg.querySelector('#toast');
+const MSG={web:['✓ deployed to production',100,185],code:['✓ build passing · 0 errors',130,160],vlsi:['✓ timing met · 0 violations',520,225],
+rover:['✓ path planned · SLAM locked',330,358],drone:['✓ survey complete · 42 waypoints',360,70],robot:['✓ pick & place · 6/6',800,288],dock:['✓ drone launched',990,270]};
+function boost(id,rate,ms){const g=svg.querySelector('#d-'+id);if(!g)return;
+ const an=g.getAnimations({subtree:true});an.forEach(a=>a.playbackRate=rate);
+ g.style.filter='drop-shadow(0 0 7px #3dff8a)';
+ setTimeout(()=>{an.forEach(a=>{try{a.playbackRate=1}catch(e){}});g.style.filter=''},ms)}
+function toast(key){const m=MSG[key];if(!m)return;const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+ t.setAttribute('x',m[1]);t.setAttribute('y',m[2]);t.setAttribute('style','font-size:13px;font-weight:bold;fill:#d8ffe6;animation:toast 2.6s forwards;paint-order:stroke;stroke:#030a05;stroke-width:4px');
+ t.textContent=m[0];toastLayer.appendChild(t);setTimeout(()=>t.remove(),2700)}
+function spawnDrone(){const src=svg.querySelector('#d-drone .vb > g');if(!src)return;
+ const wrap=document.createElementNS('http://www.w3.org/2000/svg','g');const c=src.cloneNode(true);wrap.appendChild(c);
+ svg.insertBefore(wrap,toastLayer);
+ const y=60+Math.random()*60;const a=wrap.animate([{transform:`translate(-420px,${y-150}px)`},{transform:`translate(520px,${y-170}px)`},{transform:`translate(980px,${y-130}px)`}],{duration:4200,easing:'ease-in-out'});
+ a.onfinish=()=>wrap.remove()}
+const ACT={
+ web:()=>{boost('web',5,2600);toast('web')},
+ code:()=>{boost('code',6,2600);toast('code')},
+ vlsi:()=>{boost('vlsi',6,2600);toast('vlsi')},
+ rover:()=>{boost('rover',3.5,3000);toast('rover')},
+ drone:()=>{boost('drone',3,3000);spawnDrone();toast('drone')},
+ robot:()=>{boost('robot',3,3200);toast('robot')},
+ dock:()=>{boost('dock',3,3000);toast('dock')},
+ all:()=>['web','code','vlsi','rover','drone','robot','dock'].forEach((k,i)=>setTimeout(ACT[k],i*260))};
+document.querySelectorAll('button[data-act]').forEach(b=>b.addEventListener('click',()=>ACT[b.dataset.act]()));
+Object.entries({'d-web':'web','d-code':'code','d-vlsi':'vlsi','d-rover':'rover','d-drone':'drone','d-robot':'robot','d-dock':'dock'}).forEach(([id,k])=>
+ svg.querySelector('#'+id).addEventListener('click',()=>ACT[k]()));
+</script></body></html>

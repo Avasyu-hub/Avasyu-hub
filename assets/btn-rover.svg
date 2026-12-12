@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 52" width="1200" height="52"><style>
+text{font-family:'Courier New',Courier,monospace}
+svg{shape-rendering:crispEdges}
+.f1{fill:#3dff8a}.f2{fill:#1fbf63}.f3{fill:#0f7a3f}.f4{fill:#0a3d22}.fw{fill:#d8ffe6}.fb{fill:#030a05}
+.s1{stroke:#3dff8a;stroke-width:2;fill:none}.s2{stroke:#1fbf63;stroke-width:1.5;fill:none}
+.s3{stroke:#0f7a3f;stroke-width:1;fill:none}.sw{stroke:#d8ffe6;stroke-width:2;fill:none}
+.lbl{font-size:9px;fill:#1fbf63;opacity:.85;letter-spacing:.5px}
+.tiny{font-size:7px;fill:#3dff8a}
+.vb{transform-box:view-box}
+.hit{cursor:pointer}
+@keyframes tw{0%,100%{opacity:.12}50%{opacity:1}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes scan{from{transform:translateY(-80px)}to{transform:translateY(560px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes prop{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.35)}}
+@keyframes type{0%{transform:scaleX(0)}30%,85%{transform:scaleX(1)}95%,100%{transform:scaleX(0)}}
+@keyframes press{0%,50%,62%,100%{fill:#1fbf63}54%,60%{fill:#d8ffe6}}
+@keyframes ptr{0%,8%{transform:translate(60px,-40px);opacity:0}25%{opacity:1}45%,52%{transform:translate(0,0)}55%{transform:translate(0,2px)}60%{transform:translate(0,0)}90%{opacity:1}100%{transform:translate(0,0);opacity:0}}
+@keyframes live{0%,58%{opacity:0}64%,92%{opacity:1}100%{opacity:0}}
+@keyframes scroll{from{transform:translateY(0)}to{transform:translateY(-128px)}}
+@keyframes dashmove{to{stroke-dashoffset:-24}}
+@keyframes sig{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.2}50%{opacity:.9}}
+@keyframes walk{0%{transform:translateX(-40px);opacity:0}3%{opacity:1}97%{opacity:1}100%{transform:translateX(1200px);opacity:0}}
+@keyframes legsA{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes legsB{0%,49%{opacity:0}50%,100%{opacity:1}}
+@keyframes pace{0%{transform:translate(335px,430px) scaleX(1)}44%{transform:translate(430px,430px) scaleX(1)}50%{transform:translate(430px,430px) scaleX(-1)}94%{transform:translate(335px,430px) scaleX(-1)}100%{transform:translate(335px,430px) scaleX(1)}}
+@keyframes mast{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(28deg)}}
+@keyframes fly1{0%,100%{transform:translate(0,0)}25%{transform:translate(120px,-18px)}50%{transform:translate(250px,8px)}75%{transform:translate(110px,26px)}}
+@keyframes fly2{0%,100%{transform:translate(0,0)}30%{transform:translate(-140px,14px)}60%{transform:translate(-260px,-10px)}80%{transform:translate(-120px,-22px)}}
+@keyframes fly3{0%,100%{transform:translate(0,0)}50%{transform:translate(160px,-14px)}}
+@keyframes dockfly{0%,12%{transform:translate(0,0)}28%{transform:translate(0,-95px)}50%{transform:translate(70px,-120px)}72%{transform:translate(0,-95px)}88%,100%{transform:translate(0,0)}}
+@keyframes climb{0%{transform:translate(1072px,422px) rotate(-29deg)}45%{transform:translate(1170px,366px) rotate(-29deg)}55%{transform:translate(1170px,366px) rotate(-29deg)}100%{transform:translate(1072px,422px) rotate(-29deg)}}
+@keyframes belt{to{stroke-dashoffset:-16}}
+@keyframes clk{to{transform:translateX(-24px)}}
+@keyframes hl{to{stroke-dashoffset:-20}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes toast{0%,10%{opacity:0;transform:translateY(6px)}18%,80%{opacity:1;transform:translateY(0)}92%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="52" class="fb"/><rect x="1" y="1" width="1198" height="50" class="s2"/>
+<rect x="1" y="1" width="1198" height="50" class="s3" stroke-dasharray="6 6" style="animation:hl 2s linear infinite" opacity=".6"/>
+<text x="24" y="32" style="font-size:18px;font-weight:bold;fill:#3dff8a">▶ 04 · ROVERS</text>
+<text x="1176" y="31" text-anchor="end" style="font-size:12px;fill:#1fbf63">click to open<tspan style="animation:blink 1s infinite" class="f1"> █</tspan></text></svg>
